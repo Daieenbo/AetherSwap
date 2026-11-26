@@ -6,6 +6,9 @@ config/playwright_buff/
 
 # 数据库与缓存
 config/app.db
+
+# 本地备份（含 maFile/凭据，禁止提交）
+backup/
 config/app.db-journal
 config/app.db-wal
 config/app.db-shm
@@ -28,6 +31,8 @@ log/
 
 # Python
 .env.local
+.env
+.agreed_disclaimer
 __pycache__/
 *.py[cod]
 .venv/

@@ -7,6 +7,7 @@ from pathlib import Path
 from typing import Any, Callable, Optional
 
 from app.config_loader import get_buff_credentials, update_buff_creds
+from utils.playwright_launcher import browser_launch_options
 from app.state import (
     get_pending_payment,
     get_status,
@@ -710,10 +711,10 @@ def _try_buff_auto_relogin_impl() -> tuple[bool, str, str]:
         from playwright.sync_api import sync_playwright
 
         with sync_playwright() as playwright:
-            launch_options = {
-                "headless": True,
-                "args": BUFF_BROWSER_LAUNCH_ARGS,
-            }
+            launch_options = browser_launch_options(
+                playwright,
+                {"headless": True, "args": BUFF_BROWSER_LAUNCH_ARGS},
+            )
             saved_user_agent = str(cred.get("user_agent") or "").strip()
             if saved_user_agent:
                 launch_options["user_agent"] = saved_user_agent

@@ -39,6 +39,7 @@ from app.services.buff_auth import (
     verify_manual_buff_credentials,
 )
 from app.runtime_env import get_runtime_profile
+from utils.playwright_launcher import browser_launch_options
 router = APIRouter()
 _relogin_lock = threading.Lock()
 _relogin_type = None
@@ -177,8 +178,7 @@ def _launch_relogin_context(playwright, profile_dir: Path, relogin_type: str):
     try:
         return playwright.chromium.launch_persistent_context(
             str(profile_dir),
-            headless=False,
-            args=launch_args,
+            **browser_launch_options(playwright, {"headless": False, "args": launch_args}),
         ), None
     except Exception as first_exc:
         log(
@@ -194,8 +194,7 @@ def _launch_relogin_context(playwright, profile_dir: Path, relogin_type: str):
         try:
             context = playwright.chromium.launch_persistent_context(
                 str(temp_profile),
-                headless=False,
-                args=launch_args,
+                **browser_launch_options(playwright, {"headless": False, "args": launch_args}),
             )
             log(
                 f"{label} 登录浏览器已使用临时目录启动，原目录可能被占用或损坏: {profile_dir}",
